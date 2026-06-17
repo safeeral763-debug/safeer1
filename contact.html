@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact us – ValarHR</title>
+  <link rel="icon" href="https://valarhr.com/wp-content/uploads/sites/2/2023/08/valarhr-favicon-150x150.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- External Icons and Animations CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <style>
+    /* ==========================================
+       DESIGN SYSTEM & THEME TOKENS
+       ========================================== */
+    :root {
+      /* Colors - Light Theme (Default Brand Palette) */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fbf7; /* Slight warm green tint */
+      --bg-tertiary: #f1f6ea;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      
+      --primary: #70b23b; /* Brand Leaf Green */
+      --primary-hover: #5d992f;
+      --primary-rgb: 112, 178, 59;
+      
+      --accent: #10b981;
+      --accent-hover: #059669;
+      
+      --border-color: #e2e8f0;
+      --card-bg: #ffffff;
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      
+      --header-bg: rgba(255, 255, 255, 0.85);
+      
+      --footer-bg: #0c120a;
+      --footer-text: #94a3b8;
+      --footer-title: #ffffff;
+      --footer-border: #1e2916;
+      
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --input-focus: rgba(112, 178, 59, 0.2);
+      
+      --font-primary: 'Inter', sans-serif;
+      --font-heading: 'Outfit', sans-serif;
+      
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --border-radius: 16px;
+      --border-radius-sm: 8px;
+      --border-radius-lg: 24px;
+    }
+
+    /* Colors - Dark Theme */
+    [data-theme="dark"] {
+      --bg-primary: #0a0f0d;
+      --bg-secondary: #111815;
+      --bg-tertiary: #1a2420;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      
+      --primary: #88d04b; /* Accessible light green */
+      --primary-hover: #70b23b;
+      --primary-rgb: 136, 208, 75;
+      
+      --accent: #34d399;
+      --accent-hover: #10b981;
+      
+      --border-color: #24332c;
+      --card-bg: #111815;
+      --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      
+      --header-bg: rgba(10, 15, 13, 0.85);
+      
+      --input-bg: #1a2420;
+      --input-border: #2e3f37;
+      --input-focus: rgba(136, 208, 75, 0.25);
+    }
+
+    /* ==========================================
+       BASE RESET
+       ========================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      font-weight: 700;
+      line-height: 1.25;
+      transition: color 0.3s ease;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    a:hover {
+      color: var(--primary-hover);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================
+       GLOBAL BUTTONS & SOCIALS
+       ========================================== */
+    .booknow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border-radius: var(--border-radius-sm);
+      border: 2px solid var(--primary);
+      background-color: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .booknow:hover {
+      background-color: var(--primary);
+      color: #ffffff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.25);
+    }
+
+    .booknow.signup {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .booknow.signup:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .booknow.login {
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .booknow.login:hover {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-primary) !important;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-tertiary);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      background-color: var(--primary);
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================
+       HEADER & NAVIGATION
+       ========================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+    }
+
+    /* Header Contact Details Bar */
+    .header-top {
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      padding: 12px 0;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .header-top .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo img {
+      height: 48px;
+      transition: var(--transition);
+    }
+
+    .header_contactbx {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .infobox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .infobox i {
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .infobox span {
+      font-family: var(--font-primary);
+    }
+
+    .infobox b {
+      color: var(--text-primary);
+      margin-right: 5px;
+    }
+
+    /* Header Main Menu Bar */
+    .header-mainmenu {
+      background-color: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .header-mainmenu .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sitenav ul {
+      display: flex;
+      gap: 30px;
+    }
+
+    .sitenav a {
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 0;
+      position: relative;
+      letter-spacing: 0.3px;
+    }
+
+    .sitenav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .sitenav a:hover::after,
+    .sitenav li.active a::after {
+      width: 100%;
+    }
+
+    .sitenav li.active a {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    /* Theme Toggle Switch */
+    .theme-toggle-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      cursor: pointer;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      background-color: var(--bg-secondary);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      transition: var(--transition);
+    }
+
+    .theme-toggle-btn:hover {
+      background-color: var(--bg-tertiary);
+      transform: scale(1.05);
+      border-color: var(--primary);
+    }
+
+    .theme-toggle-btn .fa-sun {
+      display: none;
+    }
+
+    .theme-toggle-btn .fa-moon {
+      display: block;
+      color: var(--text-secondary);
+    }
+
+    [data-theme="dark"] .theme-toggle-btn .fa-moon {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle-btn .fa-sun {
+      display: block;
+      color: #fbbf24;
+    }
+
+    /* ==========================================
+       PAGE HERO BANNER
+       ========================================== */
+    .page-banner {
+      background: linear-gradient(135deg, #1b2f1c 0%, #3a633c 100%);
+      padding: 90px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .page-banner {
+      background: linear-gradient(135deg, #090f0a 0%, #152618 100%);
+    }
+
+    .page-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 70%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(var(--primary-rgb), 0.18) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .page-banner .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-banner h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      color: #ffffff;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .page-banner p {
+      font-size: 1.2rem;
+      color: #e2e8f0;
+      max-width: 650px;
+      margin: 0 auto;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* Breadcrumbs */
+    .breadcrumb {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 18px 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .breadcrumb .container {
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--text-secondary);
+      margin-right: 5px;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--primary);
+    }
+
+    /* ==========================================
+       PAGE CONTENT SECTION
+       ========================================== */
+    .page-content {
+      padding: 80px 0;
+      background-color: var(--bg-primary);
+      transition: background-color 0.3s ease;
+    }
+
+    /* Contact Info Cards */
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+
+    .contact-info-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 45px 35px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .contact-info-box:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="dark"] .contact-info-box:hover {
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+    }
+
+    .contact-info-box i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 25px;
+      display: inline-block;
+      transition: var(--transition);
+    }
+
+    .contact-info-box:hover i {
+      transform: scale(1.1);
+    }
+
+    .contact-info-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      color: var(--text-primary);
+    }
+
+    .contact-info-box p {
+      font-size: 0.975rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .contact-info-box p a {
+      color: var(--text-secondary);
+    }
+
+    .contact-info-box p a:hover {
+      color: var(--primary);
+    }
+
+    /* Contact Layout (Grid Columns) */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .content_title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 12px;
+    }
+
+    .content_title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background-color: var(--primary);
+      border-radius: 2px;
+    }
+
+    .contact-layout p {
+      margin-bottom: 30px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Left Info Rows */
+    .contact-layout .infobox {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 18px 24px;
+      background-color: var(--bg-secondary);
+      border-radius: var(--border-radius-sm);
+      border-left: 4px solid var(--primary);
+      margin-bottom: 15px;
+      transition: var(--transition);
+    }
+
+    .contact-layout .infobox:hover {
+      transform: translateX(8px);
+      background-color: var(--bg-tertiary);
+    }
+
+    .contact-layout .infobox i {
+      color: var(--primary);
+      font-size: 1.25rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .contact-layout .infobox span {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .contact-layout .infobox b {
+      color: var(--text-primary);
+      margin-right: 8px;
+    }
+
+    .contact-layout .social-icons {
+      margin-top: 35px;
+    }
+
+    /* Right Form Area */
+    .contact-form {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 45px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .form-group label .required {
+      color: #ef4444;
+      margin-left: 2px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      font-family: var(--font-primary);
+      font-size: 0.975rem;
+      color: var(--text-primary);
+      background-color: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--border-radius-sm);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--input-focus);
+      background-color: var(--bg-primary);
+    }
+
+    .form-group textarea {
+      height: 140px;
+      resize: vertical;
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .form-success {
+      display: none;
+      background-color: rgba(16, 185, 129, 0.1);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      padding: 16px;
+      border-radius: var(--border-radius-sm);
+      margin-bottom: 25px;
+      font-weight: 600;
+      font-size: 0.975rem;
+      text-align: center;
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .forminator-button-submit {
+      width: 100%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--border-radius-sm);
+      padding: 15px 30px;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.2);
+      transition: var(--transition);
+    }
+
+    .forminator-button-submit:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.35);
+    }
+
+    .forminator-button-submit:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================
+       FOOTER
+       ========================================== */
+    #footer-wrapper {
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 80px 0 0;
+      font-size: 0.95rem;
+      border-top: 1px solid var(--footer-border);
+      transition: var(--transition);
+    }
+
+    .footertoparea {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--footer-border);
+      margin-bottom: 50px;
+    }
+
+    .footerlogo h2 {
+      color: var(--footer-title);
+      font-size: 2.25rem;
+      letter-spacing: -0.5px;
+      font-weight: 800;
+    }
+
+    .footerlogo p {
+      color: var(--primary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+
+    .footershortinfo {
+      max-width: 500px;
+    }
+
+    .footershortinfo p {
+      line-height: 1.7;
+    }
+
+    .cols-4 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1.2fr 1fr;
+      gap: 50px;
+      padding-bottom: 60px;
+    }
+
+    .cols-4 h5 {
+      color: var(--footer-title);
+      font-size: 1.15rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .cols-4 h5::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--primary);
+      border-radius: 1.5px;
+    }
+
+    .cols-4 ul li {
+      margin-bottom: 12px;
+    }
+
+    .cols-4 ul li a {
+      color: var(--footer-text);
+      display: inline-block;
+      transition: var(--transition);
+    }
+
+    .cols-4 ul li a:hover {
+      color: var(--primary);
+      transform: translateX(6px);
+    }
+
+    /* Recent Posts Widget */
+    .recent-post {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .recent-post li {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .footerthumb {
+      width: 65px;
+      height: 50px;
+      border-radius: var(--border-radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .footerthumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .recent-post li:hover .footerthumb img {
+      transform: scale(1.1);
+    }
+
+    .ftrpostdesc h6 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .ftrpostdesc h6 a {
+      color: var(--footer-title);
+      transition: var(--transition);
+    }
+
+    .ftrpostdesc h6 a:hover {
+      color: var(--primary);
+    }
+
+    .ftrpostdesc span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .contactdetail {
+      line-height: 1.8;
+    }
+
+    .contactdetail h5 {
+      margin-top: 25px;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .contactdetail span {
+      color: var(--footer-title);
+      font-weight: 600;
+    }
+
+    /* Copyright Area */
+    .copyright-wrapper {
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 25px 0;
+      border-top: 1px solid var(--footer-border);
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    .copyright-wrapper .design-by {
+      color: var(--text-muted);
+    }
+
+    .copyright-wrapper a {
+      color: var(--footer-title);
+      font-weight: 500;
+    }
+
+    .copyright-wrapper a:hover {
+      color: var(--primary);
+    }
+
+    /* ==========================================
+       BACK TO TOP & FLOATING ELEMENTS
+       ========================================== */
+    #back-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 99;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: var(--transition);
+    }
+
+    #back-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #back-top a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background-color: var(--primary);
+      color: #ffffff !important;
+      border-radius: 50%;
+      box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.3);
+      font-size: 1.1rem;
+    }
+
+    #back-top a:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-4px);
+    }
+
+    /* ==========================================
+       RESPONSIVE MEDIA QUERIES
+       ========================================== */
+    @media (max-width: 1024px) {
+      .cols-4 {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      
+      .contact-info-grid {
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header-top {
+        display: none; /* Hide top header information bar on mobile */
+      }
+
+      .toggle {
+        display: block;
+      }
+
+      .toggleMenu {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--primary);
+        color: #ffffff !important;
+        padding: 10px 16px;
+        border-radius: var(--border-radius-sm);
+        font-family: var(--font-heading);
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.2);
+      }
+
+      .toggleMenu:hover {
+        background-color: var(--primary-hover);
+        color: #ffffff !important;
+        transform: translateY(-1px);
+      }
+
+      .sitenav {
+        display: block;
+        max-height: 0;
+        overflow: hidden;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-primary);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid var(--border-color);
+        transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 999;
+      }
+
+      .sitenav.show {
+        max-height: 350px;
+        padding: 20px 24px;
+      }
+
+      .sitenav ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .header-actions {
+        gap: 10px;
+      }
+
+      .header-actions .social-icons {
+        display: none;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+      
+      .contact-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-actions .booknow {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+      }
+
+      .logo img {
+        height: 38px;
+      }
+
+      .page-banner {
+        padding: 60px 0;
+      }
+
+      .page-banner h1 {
+        font-size: 2.5rem;
+      }
+
+      .page-banner p {
+        font-size: 1.05rem;
+      }
+
+      .contact-form {
+        padding: 30px 20px;
+      }
+
+      .cols-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .footertoparea {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+<div class="sitewrapper">
+
+  <!-- Header Section -->
+  <header class="site-header hdrstyle1">
+    <div class="header-top">
+      <div class="container">
+        <div class="logo">
+          <a href="index.html">
+            <img src="https://valarhr.com/wp-content/uploads/sites/2/2023/11/White-250-x-118-px.png" alt="ValarHR">
+          </a>
+        </div>
+        <div class="header_contactbx">
+          <div class="infobox">
+            <i class="fas fa-map-marker-alt"></i>
+            <span><b class="addbx">IT-8 ELCOT SEZ</b> Tirunelveli, Tamil Nadu, India</span>
+          </div>
+          <div class="infobox">
+            <i class="fas fa-phone"></i>
+            <span><b>Call us </b> +91 9087 980 325</span>
+          </div>
+          <div class="infobox">
+            <i class="far fa-clock"></i>
+            <span><b>Working Hours</b> Mon - Sun 24 x 7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="header-mainmenu">
+      <div class="container">
+        <div class="toggle"><a class="toggleMenu" href="#">Menu</a></div>
+        <nav class="sitenav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li class="active"><a href="contact.html">Contact us</a></li>
+          </ul>
+        </nav>
+        
+        <div class="header-actions">
+          <div class="social-icons">
+            <a href="https://www.facebook.com/valarhr" target="_blank" class="fab fa-facebook-f"></a>
+            <a href="https://www.instagram.com/valarhr/" target="_blank" class="fab fa-instagram"></a>
+            <a href="https://www.linkedin.com/showcase/valarhr" target="_blank" class="fab fa-linkedin-in"></a>
+          </div>
+          <a href="contact.html" class="booknow">BOOK A DEMO</a>
+          <a href="https://app.valarhr.com/register/" target="_blank" rel="noopener" class="booknow signup">SIGN-UP</a>
+          <a href="https://app.valarhr.com/login/" target="_blank" rel="noopener" class="booknow login">LOGIN</a>
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light or dark theme">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="page-banner">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Got questions or feedback? We'd love to hear from you. Contact our team today and let's start the conversation.</p>
+    </div>
+  </section>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumb">
+    <div class="container">
+      <a href="index.html">Home</a> / Contact us
+    </div>
+  </div>
+
+  <!-- Page Core Content -->
+  <section class="page-content">
+    <div class="container">
+
+      <!-- Cards Grid -->
+      <div class="contact-info-grid" data-aos="fade-up">
+        <div class="contact-info-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Office Address</h3>
+          <p>IT-8, ELCOT SEZ, Gangaikondan, Tirunelveli 627357, Tamil Nadu, India</p>
+        </div>
+        <div class="contact-info-box">
+          <i class="fas fa-headset"></i>
+          <h3>Support</h3>
+          <p>
+            <a href="mailto:info@valarhr.com">info@valarhr.com</a><br>
+            <a href="tel:+919087980325">+91 9087 980 325</a>
+          </p>
+        </div>
+        <div class="contact-info-box">
+          <i class="far fa-clock"></i>
+          <h3>Working Hours</h3>
+          <p>Monday – Sunday<br>24 x 7</p>
+        </div>
+      </div>
+
+      <!-- Content Split Layout -->
+      <div class="contact-layout">
+        <!-- Contact Details Left -->
+        <div data-aos="fade-right">
+          <h3 class="content_title">GET IN TOUCH</h3>
+          <p>Fill out the form below and our team will respond to you as soon as possible. For urgent inquiries, please call us directly at +91 9087 980 325.</p>
+
+          <div style="margin-top:30px;">
+            <div class="infobox"><i class="fas fa-phone"></i><span><b>Phone:</b> +91 9087 980 325</span></div>
+            <div class="infobox"><i class="fas fa-envelope"></i><span><b>Email:</b> info@valarhr.com</span></div>
+            <div class="infobox"><i class="fas fa-globe"></i><span><b>Website:</b> valarhr.com</span></div>
+          </div>
+
+          <div class="social-icons" style="margin-top:25px;">
+            <a href="https://www.facebook.com/valarhr" target="_blank" class="fab fa-facebook-f"></a>
+            <a href="https://www.instagram.com/valarhr/" target="_blank" class="fab fa-instagram"></a>
+            <a href="https://www.linkedin.com/showcase/valarhr" target="_blank" class="fab fa-linkedin-in"></a>
+          </div>
+        </div>
+
+        <!-- Contact Form Right -->
+        <div data-aos="fade-left">
+          <form id="contact-form" class="contact-form">
+            <div class="form-success" id="form-success">Thank you! Your message has been sent successfully.</div>
+            <div class="form-group">
+              <label>First Name <span class="required">*</span></label>
+              <input type="text" name="name" placeholder="E.g. John" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address <span class="required">*</span></label>
+              <input type="email" name="email" placeholder="E.g. john@doe.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number <span class="required">*</span></label>
+              <input type="text" name="phone" placeholder="E.g. +91 9876543210" required>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea id="message" name="message" placeholder="Enter your message..." maxlength="180"></textarea>
+              <div class="char-count"><span id="char-count-text">0 / 180</span></div>
+            </div>
+            <button type="submit" class="forminator-button-submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer Wrapper -->
+  <footer id="footer-wrapper">
+    <div class="container footer">
+      <div class="footertoparea">
+        <div class="footerlogo"><h2>ValarHR</h2><p>Complete HRM Solutions</p></div>
+        <div class="footershortinfo"><p>Elevate workforce management with an intuitive platform, seamlessly integrating onboarding, performance insights, and compliance-driven document management.</p></div>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/valarhr" target="_blank" class="fab fa-facebook-f"></a>
+          <a href="https://www.linkedin.com/showcase/valarhr" target="_blank" class="fab fa-linkedin-in"></a>
+          <a href="https://www.instagram.com/valarhr/" target="_blank" class="fab fa-instagram"></a>
+        </div>
+      </div>
+      <div class="cols-4">
+        <div class="widget-column-1">
+          <h5>About Us</h5>
+          <p>ValarHR Business Apps have the solution needed to know your employees, finance and activities. Never rule out any potential impact to your business.</p>
+        </div>
+        <div class="widget-column-2">
+          <h5>Useful Links</h5>
+          <ul>
+            <li><a href="features.html">Employee Management</a></li>
+            <li><a href="features.html">Leave Management</a></li>
+            <li><a href="features.html">Expense Management</a></li>
+            <li><a href="features.html">Payroll Processing</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+        <div class="widget-column-3">
+          <ul class="recent-post">
+            <li>
+              <div class="footerthumb"><a href="#"><img src="https://valarhr.com/wp-content/themes/agronomics-pro/images/no-image.jpg" alt=""></a></div>
+              <div class="ftrpostdesc"><h6><a href="#">This is really awesome</a></h6><span>August 7, 2023</span></div>
+            </li>
+            <li>
+              <div class="footerthumb"><a href="#"><img src="https://valarhr.com/wp-content/themes/agronomics-pro/images/no-image.jpg" alt=""></a></div>
+              <div class="ftrpostdesc"><h6><a href="#">Hello world!</a></h6><span>June 22, 2023</span></div>
+            </li>
+          </ul>
+        </div>
+        <div class="widget-column-4">
+          <h5>Working Hours</h5>
+          <p class="shortdesc">Our support available to help our customer 24/7 Monday - Sunday</p>
+          <div class="contactdetail">
+            <h5>Contact Us</h5>
+            <span>Phone:</span> +91 9087 980 325<br>
+            <span>Email:</span> info@valarhr.com<br>
+            <span>Website:</span> valarhr.com
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="copyright-wrapper">
+      <div class="container">
+        <div class="design-by">Copyright &copy; 2023 Valar HR. Design by <a href="https://rangerinc.co/" target="_blank">Ranger Technologies</a></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Scroll to Top Button -->
+<div id="back-top"><a href="#top" title="Top of Page"><i class="fas fa-arrow-up"></i></a></div>
+
+<!-- JS CDNs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script>
+  // ==========================================
+  // INITIALIZE AOS (Animate on Scroll)
+  // ==========================================
+  document.addEventListener('DOMContentLoaded', () => {
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+  });
+
+  // ==========================================
+  // DARK & LIGHT THEME TOGGLE
+  // ==========================================
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  
+  // Retrieve theme selection from local storage or system preference
+  const savedTheme = localStorage.getItem('theme');
+  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  
+  if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    let newTheme = 'light';
+    
+    if (currentTheme === 'light') {
+      newTheme = 'dark';
+    }
+    
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+  });
+
+  // ==========================================
+  // TEXTAREA CHARACTER COUNT
+  // ==========================================
+  const messageTextarea = document.getElementById('message');
+  const charCountSpan = document.getElementById('char-count-text');
+
+  if (messageTextarea && charCountSpan) {
+    messageTextarea.addEventListener('input', () => {
+      const count = messageTextarea.value.length;
+      charCountSpan.textContent = `${count} / 180`;
+    });
+  }
+
+  // ==========================================
+  // FORM SUBMIT HANDLER
+  // ==========================================
+  const contactForm = document.getElementById('contact-form');
+  const successMessage = document.getElementById('form-success');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Simulate form submission
+      if (successMessage) {
+        successMessage.style.display = 'block';
+        contactForm.reset();
+        if (charCountSpan) {
+          charCountSpan.textContent = '0 / 180';
+        }
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 5000);
+      }
+    });
+  }
+
+  // ==========================================
+  // MOBILE MENU TOGGLE
+  // ==========================================
+  const menuToggle = document.querySelector('.toggleMenu');
+  const sitenav = document.querySelector('.sitenav');
+
+  if (menuToggle && sitenav) {
+    menuToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      sitenav.classList.toggle('show');
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!menuToggle.contains(e.target) && !sitenav.contains(e.target)) {
+        sitenav.classList.remove('show');
+      }
+    });
+  }
+
+  // ==========================================
+  // BACK TO TOP
+  // ==========================================
+  const backToTopBtn = document.getElementById('back-top');
+
+  if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    });
+  }
+</script>
+</body>
+</html>
